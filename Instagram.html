@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Instagram</title>
+<link class="inst" rel="icon" type="image/png" href="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-esc5-p-kartinki-instagram-na-prozrachnom-fone-25.png">
+<link rel="preconnect" href="https://fonts.cdnfonts.com">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/billabong">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Billabong font ── */
+@import url('https://fonts.cdnfonts.com/css/billabong');
+
+body {
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Phone frame wrapper */
+.phone-frame {
+  width: 375px;
+  min-height: 667px;
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Language selector top */
+.lang-bar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 0 0;
+  gap: 4px;
+}
+.lang-bar span {
+  font-size: 13px;
+  color: #555;
+}
+.lang-bar svg {
+  width: 12px;
+  height: 12px;
+  color: #555;
+}
+
+/* Main content */
+.main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 40px 0;
+}
+
+/* Logo */
+.logo {
+  font-family: 'Billabong', cursive;
+  font-size: 64px;
+  font-weight: 400;
+  color: #1a1a1a;
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 32px;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Inputs */
+.input-wrap {
+  width: 100%;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.input-wrap input {
+  width: 100%;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  background: #fafafa;
+  padding: 12px 44px 12px 14px;
+  font-size: 14px;
+  color: #262626;
+  outline: none;
+  transition: border-color .15s;
+  -webkit-appearance: none;
+}
+
+.input-wrap input::placeholder {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.input-wrap input:focus {
+  border-color: #a8a8a8;
+  background: #fff;
+}
+
+/* Hide browser native eye */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear { display: none; }
+input::-webkit-credentials-auto-fill-button { visibility: hidden; }
+
+/* Eye button */
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  color: #aaa;
+  transition: color .15s;
+}
+.eye-btn:hover { color: #555; }
+.eye-btn svg { width: 20px; height: 20px; display: block; }
+
+/* Log In button */
+.login-btn {
+  width: 100%;
+  background: #4a9fd4;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  cursor: pointer;
+  margin-top: 6px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .15s;
+  -webkit-appearance: none;
+}
+.login-btn:hover { opacity: .88; }
+.login-btn:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+/* Spinner */
+.spinner {
+  display: none;
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+.login-btn.loading .spinner { display: block; }
+.login-btn.loading .btn-text { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Forgot */
+.forgot-row {
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+.forgot-row a {
+  color: #1877f2;
+  font-weight: 700;
+  text-decoration: none;
+}
+.forgot-row a:hover { text-decoration: underline; }
+
+/* OR divider */
+.or-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 20px 0;
+  gap: 14px;
+}
+.or-row span {
+  flex: 1;
+  height: 1px;
+  background: #dbdbdb;
+}
+.or-row p {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8e8e8e;
+  letter-spacing: .6px;
+}
+.badges {
+  display: flex;
+  gap: 8px;
+  padding-top: 20px;
+  margin-top: 12px;
+  justify-content: center;
+  align-items: center;
+}
+.badge-link { display: flex; text-decoration: none; }
+
+/* Facebook login */
+.fb-login {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1877f2;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.fb-login:hover { text-decoration: underline; }
+
+/* Bottom signup */
+.bottom-bar {
+  width: 100%;
+  border-top: 1px solid #dbdbdb;
+  text-align: center;
+  padding: 16px 0;
+  font-size: 14px;
+  color: #555;
+  margin-top: auto;
+}
+.bottom-bar a {
+  color: #1877f2;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bottom-bar a:hover { text-decoration: underline; }
+
+/* Responsive — no frame on small screens */
+@media (max-width: 400px) {
+  body { background: #fff; align-items: flex-start; }
+  .phone-frame {
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <!-- Language bar -->
+  <div class="lang-bar">
+    <span>English (India)</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <div class="logo">Instagram</div>
+
+    <!-- Username -->
+    <div class="input-wrap">
+      <input type="text" id="username" placeholder="Phone number, email or username" autocomplete="username">
+    </div>
+
+    <!-- Password -->
+    <div class="input-wrap">
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+      <button type="button" class="eye-btn" id="eyeToggle" tabindex="-1" aria-label="Show password">
+        <!-- eye open -->
+        <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <!-- eye off -->
+        <svg id="eyeOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Log In -->
+    <button class="login-btn" id="loginBtn" disabled>
+      <span class="btn-text">Log In</span>
+      <span class="spinner"></span>
+    </button>
+
+    <!-- Forgot -->
+    <div class="forgot-row">
+      Forgot your login details? <a href="https://www.instagram.com/accounts/password/reset/" target="_blank">Get help logging in.</a>
+    </div>
+
+    <!-- OR -->
+    <div class="or-row">
+      <span></span>
+      <p>OR</p>
+      <span></span>
+    </div>
+
+    <!-- Facebook -->
+    <a class="fb-login" href="https://www.instagram.com/" target="_blank">Log in with Facebook</a>
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="bottom-bar">
+    Dont have an account? <a href="https://www.instagram.com/accounts/emailsignup/" target="_blank">Sign up.</a>
+    <div class="badges">
+
+    <!-- App Store -->
+    <a class="badge-link" href="https://apps.apple.com/app/instagram/id389801252" target="_blank">
+      <svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="40" rx="7" fill="#000"/>
+        <path d="M22.3 19.6c-.03-3.1 2.54-4.6 2.66-4.68-1.45-2.12-3.7-2.4-4.5-2.43-1.9-.2-3.72 1.13-4.68 1.13-.98 0-2.48-1.1-4.08-1.07-2.1.03-4.03 1.22-5.11 3.1-2.19 3.8-.56 9.42 1.56 12.5 1.04 1.5 2.27 3.2 3.89 3.14 1.56-.06 2.15-1 4.04-1 1.88 0 2.43 1 4.07.97 1.68-.03 2.75-1.53 3.78-3.05a16.7 16.7 0 0 0 1.72-3.53c-1.77-.67-3.35-2.58-3.35-5.05z" fill="#fff"/>
+        <path d="M19.4 10.6c.84-1.05 1.4-2.48 1.25-3.94-1.2.05-2.71.84-3.58 1.87-.77.9-1.45 2.38-1.27 3.78 1.35.1 2.73-.69 3.6-1.7z" fill="#fff"/>
+        <text x="35" y="16" font-family="-apple-system,Helvetica Neue,Arial" font-size="8" fill="#fff" opacity=".75" letter-spacing="0.2">Download on the</text>
+        <text x="35" y="29" font-family="-apple-system,Helvetica Neue,Arial" font-size="14" font-weight="600" fill="#fff" letter-spacing="-0.3">App Store</text>
+      </svg>
+    </a>
+
+    <!-- Google Play -->
+    <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.instagram.android" target="_blank">
+      <svg width="135" height="40" viewBox="0 0 135 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="135" height="40" rx="7" fill="#000"/>
+        <!-- Google Play icon — real 4-triangle shape -->
+        <g transform="translate(7,8)">
+          <path d="M1 22.5 L1 2.5 C1 1.3 2.3 0.5 3.4 1.1 L3.4 1.1 L14.8 12 Z" fill="#34A853"/>
+          <path d="M1 2.5 C1 1.3 2.3 0.5 3.4 1.1 L16.5 8.6 L14.8 12 Z" fill="#4285F4"/>
+          <path d="M1 22.5 C1 23.7 2.3 24.5 3.4 23.9 L16.5 16.4 L14.8 12 Z" fill="#FBBC04"/>
+          <path d="M14.8 12 L16.5 8.6 L21.3 11.2 C22.5 11.9 22.5 13.1 21.3 13.8 L16.5 16.4 Z" fill="#EA4335"/>
+        </g>
+        <text x="37" y="16" font-family="Roboto,Arial,sans-serif" font-size="8" fill="#fff" opacity=".75" letter-spacing="0.5">GET IT ON</text>
+        <text x="37" y="29" font-family="Roboto,Arial,sans-serif" font-size="14" font-weight="400" fill="#fff" letter-spacing="-0.2">Google Play</text>
+      </svg>
+    </a>
+
+  </div> 
+  </div>
+
+</div>
+ 
+<script src="main.js"></script>
+</body>
+</html>
